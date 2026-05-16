@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlanta Psych & Wellness Center | Dr. Alicia Johnson</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --deep: #0D1F2D;
+    --navy: #1A3448;
+    --teal: #2A6B7C;
+    --gold: #C49A3C;
+    --gold-light: #E8C97A;
+    --cream: #F7F3EE;
+    --white: #FFFFFF;
+    --text-muted: #6B7E8C;
+    --border: rgba(196,154,60,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(13,31,45,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+
+  .nav-logo span { display: block; font-size: 11px; font-weight: 300; color: rgba(232,201,122,0.55); letter-spacing: 0.18em; }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.65); text-decoration: none;
+    transition: color 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--gold); color: var(--deep);
+    padding: 10px 24px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.25s;
+  }
+
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(42,107,124,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 140px 60px 100px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--gold);
+  }
+
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(46px, 4.5vw, 68px);
+    font-weight: 300; line-height: 1.08;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+
+  .hero-headline em {
+    font-style: italic; color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 16px; line-height: 1.75;
+    color: rgba(255,255,255,0.62);
+    max-width: 440px;
+    margin-bottom: 48px;
+  }
+
+  .hero-sub strong { color: rgba(255,255,255,0.88); font-weight: 400; }
+
+  .hero-actions {
+    display: flex; flex-direction: column; gap: 14px;
+    max-width: 320px;
+  }
+
+  .btn-primary {
+    display: block; text-align: center;
+    padding: 16px 32px;
+    background: var(--gold);
+    color: var(--deep);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: block; text-align: center;
+    padding: 15px 32px;
+    background: transparent;
+    color: rgba(255,255,255,0.65);
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: border-color 0.25s, color 0.25s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .hero-trust {
+    margin-top: 56px; padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; gap: 40px;
+  }
+
+  .trust-stat { }
+  .trust-stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300; color: var(--gold-light);
+    line-height: 1;
+  }
+  .trust-stat .label {
+    font-size: 11px; letter-spacing: 0.1em; color: rgba(255,255,255,0.4);
+    text-transform: uppercase; margin-top: 4px;
+  }
+
+  .hero-image {
+    position: relative; overflow: hidden;
+  }
+
+  .hero-image img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: top center;
+    filter: grayscale(20%) contrast(1.05);
+  }
+
+  .hero-image::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--deep) 0%, transparent 30%),
+                linear-gradient(to top, var(--deep) 0%, transparent 25%);
+  }
+
+  .hero-image-badge {
+    position: absolute; bottom: 48px; left: -24px; z-index: 3;
+    background: var(--gold);
+    padding: 20px 28px;
+    max-width: 220px;
+  }
+
+  .hero-image-badge .badge-label {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(13,31,45,0.7); margin-bottom: 4px;
+  }
+
+  .hero-image-badge .badge-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 500; color: var(--deep);
+    line-height: 1.2;
+  }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-strip {
+    background: var(--navy);
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 28s linear infinite;
+  }
+
+  .marquee-inner span {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(232,201,122,0.65);
+    padding: 0 32px;
+  }
+
+  .marquee-inner span::before {
+    content: '◆'; margin-right: 32px; color: var(--gold); opacity: 0.4;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 60px; }
+
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .section-eyebrow::before {
+    content: ''; display: block; width: 24px; height: 1px; background: var(--gold);
+  }
+
+  .section-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 3vw, 50px); font-weight: 300;
+    line-height: 1.15; color: var(--deep);
+  }
+
+  .section-headline em { font-style: italic; color: var(--teal); }
+
+  /* ── PROBLEM SECTION ── */
+  .problem {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+
+  .problem-copy { }
+
+  .problem-body {
+    font-size: 17px; line-height: 1.8; color: #3A4F5C;
+    margin-top: 24px; margin-bottom: 36px;
+  }
+
+  .problem-body strong { color: var(--deep); font-weight: 500; }
+
+  .pain-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+
+  .pain-list li {
+    display: flex; gap: 16px; align-items: flex-start;
+    font-size: 15px; color: #3A4F5C; line-height: 1.6;
+  }
+
+  .pain-list li .icon {
+    width: 22px; height: 22px; flex-shrink: 0;
+    border: 1px solid var(--teal); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--teal); margin-top: 2px;
+  }
+
+  .problem-visual {
+    position: relative;
+  }
+
+  .problem-card {
+    background: var(--deep);
+    padding: 48px;
+    position: relative;
+  }
+
+  .problem-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px; line-height: 0.8;
+    color: var(--gold); opacity: 0.15;
+    position: absolute; top: 24px; left: 32px;
+  }
+
+  .problem-card blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 300; font-style: italic;
+    color: rgba(255,255,255,0.88); line-height: 1.65;
+    position: relative; z-index: 1;
+  }
+
+  .problem-card cite {
+    display: block; margin-top: 20px;
+    font-style: normal; font-family: 'DM Sans', sans-serif;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); opacity: 0.75;
+  }
+
+  .problem-card-accent {
+    height: 3px; background: var(--gold);
+    margin-top: 40px; width: 60px;
+  }
+
+  .problem-stat-row {
+    display: flex; gap: 0; margin-top: 24px;
+  }
+
+  .p-stat {
+    flex: 1; padding: 24px;
+    background: var(--navy);
+    border-right: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+  }
+
+  .p-stat:last-child { border-right: none; }
+
+  .p-stat .n {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; color: var(--gold-light); font-weight: 300;
+  }
+
+  .p-stat .l {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.38); margin-top: 4px;
+  }
+
+  /* ── SOLUTION / SERVICES ── */
+  .solution {
+    background: var(--deep);
+    color: white;
+  }
+
+  .solution-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; margin-bottom: 72px;
+    align-items: end;
+  }
+
+  .solution .section-headline { color: white; }
+  .solution .section-headline em { color: var(--gold-light); }
+
+  .solution-intro {
+    font-size: 16px; line-height: 1.8;
+    color: rgba(255,255,255,0.58);
+  }
+
+  .solution-intro strong { color: rgba(255,255,255,0.85); font-weight: 400; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--navy);
+    padding: 40px 36px;
+    border-top: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    border-top-color: var(--gold);
+    background: #1e3d55;
+  }
+
+  .service-icon {
+    width: 40px; height: 40px; margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(196,154,60,0.3);
+    color: var(--gold);
+    font-size: 18px;
+  }
+
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; color: white;
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 14px; line-height: 1.7;
+    color: rgba(255,255,255,0.48);
+  }
+
+  /* ── DR JOHNSON ── */
+  .doctor {
+    background: var(--cream);
+    display: grid; grid-template-columns: 420px 1fr; gap: 80px;
+    align-items: start;
+  }
+
+  .doctor-photo {
+    position: relative;
+  }
+
+  .doctor-photo img {
+    width: 100%; display: block;
+    filter: grayscale(15%) contrast(1.05);
+  }
+
+  .doctor-photo::after {
+    content: '';
+    position: absolute; top: 20px; left: 20px; right: -20px; bottom: -20px;
+    border: 1px solid var(--border);
+    z-index: -1;
+  }
+
+  .doctor-photo-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--gold); padding: 16px 20px;
+  }
+
+  .doctor-photo-badge .b-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 500; color: var(--deep);
+    line-height: 1;
+  }
+
+  .doctor-photo-badge .b-label {
+    font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(13,31,45,0.65); margin-top: 3px;
+  }
+
+  .doctor-content { padding-top: 8px; }
+
+  .doctor-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 300; color: var(--deep);
+    line-height: 1.1; margin: 16px 0 4px;
+  }
+
+  .doctor-title {
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .doctor-bio {
+    font-size: 16px; line-height: 1.85; color: #3A4F5C;
+    margin: 28px 0 36px;
+    border-left: 2px solid var(--gold);
+    padding-left: 24px;
+  }
+
+  .credentials-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .credential {
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+
+  .credential-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0; margin-top: 7px;
+  }
+
+  .credential-text {
+    font-size: 13px; color: #3A4F5C; line-height: 1.5;
+  }
+
+  .credential-text strong { display: block; color: var(--deep); font-weight: 500; }
+
+  .state-licenses {
+    background: var(--deep);
+    padding: 20px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .state-licenses .sl-label {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); flex-shrink: 0;
+  }
+
+  .state-licenses .sl-states {
+    font-size: 13px; color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  /* ── COMPARISON ── */
+  .comparison {
+    background: var(--navy);
+    text-align: center;
+    color: white;
+  }
+
+  .comparison .section-headline { color: white; }
+  .comparison .section-headline em { color: var(--gold-light); }
+  .comparison-sub {
+    font-size: 16px; color: rgba(255,255,255,0.5);
+    max-width: 520px; margin: 16px auto 64px;
+    line-height: 1.75;
+  }
+
+  .comparison-table {
+    width: 100%; max-width: 800px; margin: 0 auto;
+    border-collapse: collapse;
+  }
+
+  .comparison-table thead th {
+    padding: 16px 24px;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+  }
+
+  .comparison-table thead th.highlight {
+    background: var(--teal);
+    color: white;
+    font-size: 12px; letter-spacing: 0.1em;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .comparison-table tbody tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+  .comparison-table tbody td {
+    padding: 18px 24px;
+    font-size: 14px; text-align: center;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .comparison-table tbody td.row-label {
+    text-align: left; color: rgba(255,255,255,0.7);
+    font-size: 13px;
+  }
+
+  .comparison-table tbody td.highlight {
+    background: rgba(42,107,124,0.15);
+    color: var(--gold-light); font-weight: 500;
+  }
+
+  .comparison-table tbody td .bad { color: #E05C5C; font-size: 18px; }
+  .comparison-table tbody td .good { color: #5EC47A; font-size: 18px; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: var(--cream);
+  }
+
+  .testimonials-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 56px;
+  }
+
+  .testimonials-stars {
+    display: flex; gap: 4px; margin-top: 12px;
+  }
+
+  .star { color: var(--gold); font-size: 18px; }
+
+  .testimonials-meta {
+    font-size: 13px; color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .testimonials-note {
+    font-size: 13px; color: var(--text-muted);
+    max-width: 240px; text-align: right; line-height: 1.6;
+  }
+
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+
+  .testi-card {
+    background: white; padding: 40px 36px;
+    position: relative;
+    transition: transform 0.25s;
+  }
+
+  .testi-card:hover { transform: translateY(-4px); }
+
+  .testi-quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; line-height: 0.6;
+    color: var(--gold); opacity: 0.2;
+    margin-bottom: 12px;
+  }
+
+  .testi-text {
+    font-size: 15px; line-height: 1.8; color: #3A4F5C;
+    font-style: italic;
+    margin-bottom: 28px;
+  }
+
+  .testi-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--gold-light);
+  }
+
+  .testi-name { font-size: 13px; font-weight: 500; color: var(--deep); }
+  .testi-role { font-size: 11px; color: var(--text-muted); margin-top: 2px; letter-spacing: 0.05em; }
+
+  /* ── CONVERSION SECTION ── */
+  .convert {
+    background: var(--deep);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+
+  .convert-copy .section-headline { color: white; }
+  .convert-copy .section-headline em { color: var(--gold-light); }
+
+  .convert-body {
+    font-size: 16px; line-height: 1.8; color: rgba(255,255,255,0.55);
+    margin: 24px 0 40px;
+  }
+
+  .convert-body strong { color: rgba(255,255,255,0.85); font-weight: 400; }
+
+  .convert-form {
+    background: var(--navy);
+    padding: 48px;
+    border-top: 3px solid var(--gold);
+  }
+
+  .convert-form h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400; color: white;
+    margin-bottom: 8px;
+  }
+
+  .convert-form p {
+    font-size: 13px; color: rgba(255,255,255,0.45);
+    margin-bottom: 32px; line-height: 1.6;
+  }
+
+  .form-field {
+    margin-bottom: 16px;
+  }
+
+  .form-field label {
+    display: block; font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: rgba(255,255,255,0.45);
+    margin-bottom: 8px;
+  }
+
+  .form-field input,
+  .form-field select {
+    width: 100%; padding: 14px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; outline: none;
+    transition: border-color 0.25s;
+    -webkit-appearance: none;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus { border-color: var(--gold); }
+
+  .form-field select option { background: var(--navy); }
+
+  .form-submit {
+    width: 100%; padding: 16px;
+    background: var(--gold); border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--deep);
+    margin-top: 8px;
+    transition: background 0.25s;
+  }
+
+  .form-submit:hover { background: var(--gold-light); }
+
+  .form-note {
+    font-size: 11px; color: rgba(255,255,255,0.28);
+    text-align: center; margin-top: 16px; line-height: 1.5;
+  }
+
+  /* ── FAQ ── */
+  .faq {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 2fr; gap: 80px;
+    align-items: start;
+  }
+
+  .faq-intro-text {
+    font-size: 15px; line-height: 1.8; color: #3A4F5C;
+    margin-top: 20px;
+  }
+
+  .faq-list { display: flex; flex-direction: column; }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .faq-q {
+    padding: 24px 0;
+    font-size: 16px; font-weight: 500; color: var(--deep);
+    cursor: pointer; display: flex; justify-content: space-between;
+    align-items: center;
+    list-style: none;
+  }
+
+  .faq-q::-webkit-details-marker { display: none; }
+
+  .faq-q::after {
+    content: '+';
+    font-size: 22px; font-weight: 300; color: var(--gold);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+
+  details[open] .faq-q::after { transform: rotate(45deg); }
+
+  .faq-a {
+    font-size: 15px; line-height: 1.8; color: #3A4F5C;
+    padding: 0 0 24px;
+    max-width: 560px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    padding: 72px 60px 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 60px;
+  }
+
+  .footer-brand .nav-logo { font-size: 20px; }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-style: italic;
+    color: rgba(255,255,255,0.35);
+    margin: 12px 0 24px;
+  }
+
+  .footer-contact a {
+    display: block; font-size: 13px; color: rgba(255,255,255,0.45);
+    text-decoration: none; margin-bottom: 8px;
+    transition: color 0.2s;
+  }
+
+  .footer-contact a:hover { color: var(--gold-light); }
+
+  .footer-col h4 {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+
+  .footer-col a {
+    display: block; font-size: 13px; color: rgba(255,255,255,0.4);
+    text-decoration: none; margin-bottom: 10px; transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: rgba(255,255,255,0.75); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-bottom p {
+    font-size: 12px; color: rgba(255,255,255,0.25);
+    line-height: 1.6;
+  }
+
+  .footer-socials { display: flex; gap: 16px; }
+
+  .footer-socials a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.4); font-size: 14px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .footer-socials a:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  /* ── EMERGENCY BANNER ── */
+  .emergency-bar {
+    background: #C0392B;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px; letter-spacing: 0.1em;
+    color: white;
+  }
+
+  .emergency-bar strong { font-weight: 600; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate { animation: fadeInUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.15s; opacity: 0; }
+  .delay-2 { animation-delay: 0.3s; opacity: 0; }
+  .delay-3 { animation-delay: 0.45s; opacity: 0; }
+  .delay-4 { animation-delay: 0.6s; opacity: 0; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-image { height: 350px; }
+    .hero-content { padding: 120px 24px 60px; }
+    .hero-trust { gap: 24px; flex-wrap: wrap; }
+    .problem, .doctor, .convert, .faq { grid-template-columns: 1fr; }
+    .solution-header { grid-template-columns: 1fr; gap: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .credentials-grid { grid-template-columns: 1fr; }
+    .testimonials-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .testimonials-note { text-align: left; }
+    .hero-image-badge { left: 16px; bottom: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Emergency Bar -->
+<div class="emergency-bar">
+  <strong>Life-threatening emergency? Call 911.</strong> &nbsp;|&nbsp; Crisis line: 988 Suicide & Crisis Lifeline
+</div>
+
+<!-- Navigation -->
+<nav>
+  <a class="nav-logo" href="#">
+    Atlanta Psych & Wellness
+    <span>"Serving the Mind · Uplifting the Spirit"</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">Dr. Johnson</a></li>
+    <li><a href="#why-us">Why Us</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#book" class="nav-cta">Book Consultation</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow animate">Premium Psychiatric Care · 10 States</p>
+    <h1 class="hero-headline animate delay-1">
+      Finally, a psychiatrist<br>who truly <em>listens.</em>
+    </h1>
+    <p class="hero-sub animate delay-2">
+      You've tried explaining your struggles in rushed 15-minute slots to a provider who barely knows your name. <strong>You deserve better.</strong> Dr. Johnson delivers comprehensive, personalized psychiatric care — on your schedule, without insurance delays, without compromise.
+    </p>
+    <div class="hero-actions animate delay-3">
+      <a href="#book" class="btn-primary">Book Your Consultation</a>
+      <a href="#about" class="btn-ghost">Meet Dr. Johnson First</a>
+    </div>
+    <div class="hero-trust animate delay-4">
+      <div class="trust-stat">
+        <div class="num">22+</div>
+        <div class="label">Years Experience</div>
+      </div>
+      <div class="trust-stat">
+        <div class="num">4.7★</div>
+        <div class="label">Patient Rating</div>
+      </div>
+      <div class="trust-stat">
+        <div class="num">10</div>
+        <div class="label">States Licensed</div>
+      </div>
+      <div class="trust-stat">
+        <div class="num">24h</div>
+        <div class="label">Typical Wait Time</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://static.wixstatic.com/media/42d997_91802748789342a8843ceca85ff53d94~mv2.jpg" alt="Dr. Alicia Johnson" />
+    <div class="hero-image-badge">
+      <div class="badge-label">Double Board-Certified</div>
+      <div class="badge-value">Psychiatry & Family Practice</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Depression & Anxiety</span>
+    <span>Trauma & PTSD</span>
+    <span>Bipolar Disorder</span>
+    <span>Medication Management</span>
+    <span>Genetic Screening</span>
+    <span>Telehealth Available</span>
+    <span>OCD & Mood Disorders</span>
+    <span>Postpartum Mental Health</span>
+    <span>In-Person & Virtual</span>
+    <span>Depression & Anxiety</span>
+    <span>Trauma & PTSD</span>
+    <span>Bipolar Disorder</span>
+    <span>Medication Management</span>
+    <span>Genetic Screening</span>
+    <span>Telehealth Available</span>
+    <span>OCD & Mood Disorders</span>
+    <span>Postpartum Mental Health</span>
+    <span>In-Person & Virtual</span>
+  </div>
+</div>
+
+<!-- ── PROBLEM ── -->
+<section class="problem" id="why-us">
+  <div class="problem-copy">
+    <p class="section-eyebrow">The Problem With Standard Psychiatry</p>
+    <h2 class="section-headline">You waited 10 weeks for<br>a <em>15-minute appointment.</em></h2>
+    <p class="problem-body">
+      The mental health system is broken. <strong>The average wait to see a psychiatrist is 8–12 weeks.</strong> When you finally get there, you're rushed through a protocol. Your provider barely remembers you next visit. Insurance decides your treatment. It's not personal — it's just the system.
+      <br><br>
+      It doesn't have to be this way.
+    </p>
+    <ul class="pain-list">
+      <li>
+        <span class="icon">✗</span>
+        Waiting months just to be seen, while your mental health gets worse
+      </li>
+      <li>
+        <span class="icon">✗</span>
+        Generic treatment plans that weren't built around <em>your</em> life
+      </li>
+      <li>
+        <span class="icon">✗</span>
+        Insurance companies dictating what care you can and can't access
+      </li>
+      <li>
+        <span class="icon">✗</span>
+        Rotating providers who don't know your history or your goals
+      </li>
+      <li>
+        <span class="icon">✗</span>
+        No real access between appointments when you actually need support
+      </li>
+    </ul>
+  </div>
+  <div class="problem-visual">
+    <div class="problem-card">
+      <blockquote>
+        "I'd seen three psychiatrists over four years. Dr. Johnson figured out what was wrong in two sessions and I felt like myself again within six weeks."
+        <cite>— T.M., Patient · Atlanta, GA</cite>
+      </blockquote>
+      <div class="problem-card-accent"></div>
+    </div>
+    <div class="problem-stat-row">
+      <div class="p-stat">
+        <div class="n">8–12 wks</div>
+        <div class="l">Industry Wait Time</div>
+      </div>
+      <div class="p-stat">
+        <div class="n">15 min</div>
+        <div class="l">Avg. Session Length</div>
+      </div>
+      <div class="p-stat">
+        <div class="n">24–48 hrs</div>
+        <div class="l">Our Wait Time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="solution" id="services">
+  <div class="solution-header">
+    <div>
+      <p class="section-eyebrow">What We Treat</p>
+      <h2 class="section-headline">Comprehensive care for<br>the <em>full spectrum</em> of mental health.</h2>
+    </div>
+    <p class="solution-intro">
+      Every condition we treat gets the same thing: <strong>Dr. Johnson's full attention.</strong> Not a protocol. Not a checklist. A real, personalized treatment plan built around your biology, your history, and your life.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">◐</div>
+      <h3 class="service-title">Depression & Anxiety</h3>
+      <p class="service-desc">Evidence-based treatment for depression, generalized anxiety, panic disorder, and social anxiety. Medication management paired with therapeutic guidance.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <h3 class="service-title">Trauma & PTSD</h3>
+      <p class="service-desc">Trauma-informed care including EMDR-aligned approaches for childhood trauma, domestic violence, military trauma, and post-traumatic stress disorder.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◉</div>
+      <h3 class="service-title">Mood & Bipolar Disorders</h3>
+      <p class="service-desc">Precision mood stabilization for bipolar I & II, cyclothymia, and mood dysregulation. Careful medication titration for stability and quality of life.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◇</div>
+      <h3 class="service-title">OCD & Personality Disorders</h3>
+      <p class="service-desc">Compassionate, evidence-based treatment for obsessive-compulsive disorder, borderline personality symptoms, and dissociative conditions.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◎</div>
+      <h3 class="service-title">Genetic Medication Screening</h3>
+      <p class="service-desc">Pharmacogenomics testing to match psychiatric medications to your unique genetic profile — eliminating the guesswork of trial-and-error prescribing.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◬</div>
+      <h3 class="service-title">Perinatal & Women's Mental Health</h3>
+      <p class="service-desc">Specialized psychiatric care for pregnancy, postpartum depression, perinatal anxiety, and women's mental health across all life stages.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── DR JOHNSON ── -->
+<section class="doctor" id="about">
+  <div class="doctor-photo">
+    <img src="https://static.wixstatic.com/media/42d997_91802748789342a8843ceca85ff53d94~mv2.jpg" alt="Dr. Alicia Johnson" />
+    <div class="doctor-photo-badge">
+      <div class="b-num">22+</div>
+      <div class="b-label">Years in Practice</div>
+    </div>
+  </div>
+
+  <div class="doctor-content">
+    <p class="section-eyebrow">Your Provider</p>
+    <h2 class="doctor-name">Dr. Alicia Johnson</h2>
+    <p class="doctor-title">DNP · Double Board-Certified · Psychiatry & Family Practice</p>
+
+    <p class="doctor-bio">
+      Most psychiatrists see you as a diagnosis. Dr. Johnson sees you as a person. With over two decades in psychiatric and internal medicine practice, she brings clinical depth, genuine empathy, and a commitment to care that goes far beyond a prescription pad — to every single patient, every single session.
+    </p>
+
+    <div class="credentials-grid">
+      <div class="credential">
+        <div class="credential-dot"></div>
+        <div class="credential-text">
+          <strong>Doctorate — University of Cincinnati</strong>
+          Doctoral-level psychiatric training
+        </div>
+      </div>
+      <div class="credential">
+        <div class="credential-dot"></div>
+        <div class="credential-text">
+          <strong>Medical University of South Carolina</strong>
+          Advanced psychiatric practice
+        </div>
+      </div>
+      <div class="credential">
+        <div class="credential-dot"></div>
+        <div class="credential-text">
+          <strong>Georgia State University</strong>
+          Clinical training — internal medicine
+        </div>
+      </div>
+      <div class="credential">
+        <div class="credential-dot"></div>
+        <div class="credential-text">
+          <strong>Double Board-Certified</strong>
+          Psychiatry + Family Practice — nationally verified
+        </div>
+      </div>
+    </div>
+
+    <div class="state-licenses">
+      <span class="sl-label">Licensed In</span>
+      <span class="sl-states">Georgia · New York · Utah · Vermont · Nevada · Idaho · Maine · Rhode Island · Oregon · New Hampshire</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARISON ── -->
+<section class="comparison">
+  <p class="section-eyebrow" style="justify-content:center;">Why Choose Us</p>
+  <h2 class="section-headline">Not all psychiatric care is<br>created <em>equal.</em></h2>
+  <p class="comparison-sub">Here's what separates personalized psychiatric care from the standard system — side by side.</p>
+
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th style="width:40%; text-align:left;"></th>
+        <th>Standard Psychiatry</th>
+        <th class="highlight">Atlanta Psych & Wellness</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="row-label">Appointment Availability</td>
+        <td>8–12 weeks wait</td>
+        <td class="highlight">24–48 hours</td>
+      </tr>
+      <tr>
+        <td class="row-label">Session Length</td>
+        <td>15–30 minutes</td>
+        <td class="highlight">45–60 minutes+</td>
+      </tr>
+      <tr>
+        <td class="row-label">Your Provider</td>
+        <td>Rotating staff</td>
+        <td class="highlight">Dr. Johnson, always</td>
+      </tr>
+      <tr>
+        <td class="row-label">Insurance Involvement</td>
+        <td>Access to your records</td>
+        <td class="highlight">Zero — complete privacy</td>
+      </tr>
+      <tr>
+        <td class="row-label">Treatment Plan</td>
+        <td>Protocol-based</td>
+        <td class="highlight">Built around your life</td>
+      </tr>
+      <tr>
+        <td class="row-label">Genetic Medication Matching</td>
+        <td><span class="bad">✗</span></td>
+        <td class="highlight"><span class="good">✓</span></td>
+      </tr>
+      <tr>
+        <td class="row-label">Telehealth + In-Person</td>
+        <td>Varies</td>
+        <td class="highlight">Both, across 10 states</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials">
+  <div class="testimonials-header">
+    <div>
+      <p class="section-eyebrow">Patient Voices</p>
+      <h2 class="section-headline">Real people.<br><em>Real outcomes.</em></h2>
+      <div class="testimonials-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonials-meta">4.7 average · Verified patient reviews</p>
+    </div>
+    <p class="testimonials-note">Patient names and identifying details have been changed to protect privacy.</p>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-quote-mark">"</div>
+      <p class="testi-text">I'd been on the wrong medication for three years. Two sessions with Dr. Johnson and she ran genetic screening — turns out my body wasn't processing that medication at all. I finally feel like myself again.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div>
+          <div class="testi-name">M.K.</div>
+          <div class="testi-role">Verified Patient · Georgia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-quote-mark">"</div>
+      <p class="testi-text">She actually listens. Not just to what you say — to what you mean. After years of feeling unheard by the system, I finally have a provider who treats me like a whole person, not a case number.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">A.R.</div>
+          <div class="testi-role">Verified Patient · New York</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-quote-mark">"</div>
+      <p class="testi-text">I was in a dark place and waited months at other practices. With Dr. Johnson I was seen within two days. The thoroughness of her evaluation was unlike anything I'd experienced. I'm grateful every day.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">T</div>
+        <div>
+          <div class="testi-name">T.M.</div>
+          <div class="testi-role">Verified Patient · Georgia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA / BOOK ── -->
+<section class="convert" id="book">
+  <div class="convert-copy">
+    <p class="section-eyebrow">Start Today</p>
+    <h2 class="section-headline">You don't have to wait<br>to feel <em>better.</em></h2>
+    <p class="convert-body">
+      Most of our patients are seen within <strong>24–48 hours</strong> of booking. The first appointment is a comprehensive evaluation — no rushing, no protocol, no shortcuts. Just Dr. Johnson, your history, and a real plan built around your life.
+      <br><br>
+      <strong>Accepting new patients now.</strong> In-person (Kennesaw, GA) and virtual across 10 states.
+    </p>
+    <ul class="pain-list" style="gap:12px;">
+      <li>
+        <span class="icon" style="border-color:var(--gold-light); color:var(--gold-light);">✓</span>
+        <span style="color:rgba(255,255,255,0.6);">No insurance required — complete privacy guaranteed</span>
+      </li>
+      <li>
+        <span class="icon" style="border-color:var(--gold-light); color:var(--gold-light);">✓</span>
+        <span style="color:rgba(255,255,255,0.6);">Superbill provided for out-of-network reimbursement</span>
+      </li>
+      <li>
+        <span class="icon" style="border-color:var(--gold-light); color:var(--gold-light);">✓</span>
+        <span style="color:rgba(255,255,255,0.6);">New patient forms completed online — no waiting room paperwork</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="convert-form">
+    <h3>Request Your Consultation</h3>
+    <p>Takes 60 seconds. A member of our team will confirm your appointment within one business day.</p>
+
+    <div class="form-field">
+      <label>Full Name</label>
+      <input type="text" placeholder="Your name" />
+    </div>
+    <div class="form-field">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="(000) 000-0000" />
+    </div>
+    <div class="form-field">
+      <label>Your State</label>
+      <select>
+        <option value="">Select your state</option>
+        <option>Georgia</option>
+        <option>New York</option>
+        <option>Utah</option>
+        <option>Vermont</option>
+        <option>Nevada</option>
+        <option>Idaho</option>
+        <option>Maine</option>
+        <option>Rhode Island</option>
+        <option>Oregon</option>
+        <option>New Hampshire</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Appointment Type</label>
+      <select>
+        <option value="">In-person or virtual?</option>
+        <option>In-Person (Kennesaw, GA)</option>
+        <option>Virtual / Telehealth</option>
+        <option>No preference</option>
+      </select>
+    </div>
+
+    <button class="form-submit">Request My Consultation →</button>
+    <p class="form-note">Your information is completely confidential and never shared with insurance companies.</p>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq" id="faq">
+  <div>
+    <p class="section-eyebrow">FAQ</p>
+    <h2 class="section-headline">Questions<br>we hear <em>most.</em></h2>
+    <p class="faq-intro-text">Still deciding? These are the questions most people have before their first appointment. If yours isn't here, call us directly — we're happy to talk.</p>
+  </div>
+
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary class="faq-q">Why don't you accept insurance?</summary>
+      <p class="faq-a">Because insurance companies don't treat patients — we do. When insurance controls a practice, it controls your treatment: session lengths are capped, medications require prior authorizations, and your mental health records become part of an insurance database. We choose to answer only to you. We provide a superbill after every session so you can submit for out-of-network reimbursement — and many of our patients are reimbursed 40–70% of their costs.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">How quickly can I get an appointment?</summary>
+      <p class="faq-a">Most new patients are seen within 24–48 hours of booking. Compare that to the 8–12 week industry average. We keep space in our schedule specifically for new patients because we understand that when you need help, waiting is not an option.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">Do you offer telehealth?</summary>
+      <p class="faq-a">Yes — and it's one of our most popular options. Dr. Johnson is licensed to see patients virtually in Georgia, New York, Utah, Vermont, Nevada, Idaho, Maine, Rhode Island, Oregon, and New Hampshire. Most appointments are available via secure video within 24 hours of booking.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">What is genetic medication screening?</summary>
+      <p class="faq-a">Pharmacogenomics testing analyzes your DNA to determine how your body metabolizes psychiatric medications. It eliminates the common trial-and-error process of finding the right medication — and it's a service very few psychiatric practices offer. If you've had bad reactions to medications in the past, this test is often life-changing.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">What happens in the first appointment?</summary>
+      <p class="faq-a">Your initial evaluation is 45–60 minutes. Dr. Johnson will review your full psychiatric history, discuss your current symptoms and goals, assess any previous medications or treatments, and build a comprehensive treatment plan. No rushing. No generic protocol. Just a thorough understanding of who you are and what you need.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">What if I can't afford the fees?</summary>
+      <p class="faq-a">We understand that premium care is an investment. We offer flexible payment plans and can discuss options during your consultation. Many patients also find that out-of-network reimbursement through their insurance covers a meaningful portion of the cost. Reach out — we'll find a way to make this work.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#">
+        Atlanta Psych & Wellness
+        <span>"Serving the Mind · Uplifting the Spirit"</span>
+      </a>
+      <p class="footer-tagline">Personalized psychiatric care<br>for those who deserve better.</p>
+      <div class="footer-contact">
+        <a href="tel:4703150055">📞 (470) 315-0055 — Georgia</a>
+        <a href="mailto:atlantapsychllc@gmail.com">✉ atlantapsychllc@gmail.com</a>
+        <a href="#">📍 1300 Ridenour Blvd, Suite 106 · Kennesaw, GA 30152</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#">Depression & Anxiety</a>
+      <a href="#">Trauma & PTSD</a>
+      <a href="#">Bipolar Disorder</a>
+      <a href="#">OCD & Personality</a>
+      <a href="#">Genetic Screening</a>
+      <a href="#">Perinatal Health</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Practice</h4>
+      <a href="#">About Dr. Johnson</a>
+      <a href="#">Our Approach</a>
+      <a href="#">Telehealth</a>
+      <a href="#">Insurance & Billing</a>
+      <a href="#">Patient Forms</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>States Served</h4>
+      <a href="#">Georgia · New York</a>
+      <a href="#">Utah · Vermont</a>
+      <a href="#">Nevada · Idaho</a>
+      <a href="#">Maine · Oregon</a>
+      <a href="#">Rhode Island</a>
+      <a href="#">New Hampshire</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>
+      © 2026 Atlanta Psych & Wellness Center · Dr. Alicia Johnson, DNP<br>
+      Double Board-Certified Psychiatric Nurse Practitioner
+    </p>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/drjohnsonpsych/" title="Instagram">ig</a>
+      <a href="https://www.facebook.com/atlantapsychandwellness/" title="Facebook">fb</a>
+      <a href="https://twitter.com/atlanta_psych" title="Twitter">tw</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
